@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">אבדות ומציאות</string>
+    <string name="title_items_list">פריטים</string>
+    <string name="title_new_item">פריט חדש</string>
+    <string name="title_item_details">פרטי פריט</string>
+    <string name="title_edit_item">עריכת פריט</string>
+    <string name="label_title">כותרת</string>
+    <string name="label_id">מזהה</string>
+    <string name="label_phone">טלפון ליצירת קשר</string>
+    <string name="label_location">מיקום</string>
+    <string name="label_returned">הוחזר</string>
+    <string name="status_returned">הוחזר</string>
+    <string name="status_not_returned">טרם הוחזר</string>
+    <string name="action_add_item">הוספת פריט</string>
+    <string name="action_save">שמירה</string>
+    <string name="action_edit">עריכה</string>
+    <string name="action_delete">מחיקה</string>
+    <string name="action_cancel">ביטול</string>
+    <string name="empty_list">אין פריטים עדיין</string>
+    <string name="delete_dialog_title">למחוק את הפריט?</string>
+    <string name="delete_dialog_message">לא ניתן לבטל את הפעולה.</string>
+    <string name="error_title_empty">יש להזין כותרת</string>
+    <string name="error_id_empty">יש להזין מזהה</string>
+    <string name="error_id_taken">המזהה כבר שייך לפריט אחר</string>
+    <string name="error_phone_empty">יש להזין מספר טלפון</string>
+    <string name="error_location_empty">יש להזין מיקום</string>
+    <string name="cd_item_picture">תמונה של %1$s</string>
+    <string name="cd_returned_checkbox">הוחזר: %1$s</string>
+    <string name="cd_back">חזרה</string>
+    <string name="cd_add_item">הוספת פריט חדש</string>
+    <plurals name="item_count">
+        <item quantity="one">פריט אחד</item>
+        <item quantity="two">שני פריטים</item>
+        <item quantity="many">%d פריטים</item>
+        <item quantity="other">%d פריטים</item>
+    </plurals>
+</resources>

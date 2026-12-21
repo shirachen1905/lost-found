@@ -1,3 +1,35 @@
 <resources>
-    <string name="app_name">LostAndFound</string>
+    <string name="app_name">Lost &amp; Found</string>
+    <string name="title_items_list">Items</string>
+    <string name="title_new_item">New item</string>
+    <string name="title_item_details">Item details</string>
+    <string name="title_edit_item">Edit item</string>
+    <string name="label_title">Title</string>
+    <string name="label_id">ID</string>
+    <string name="label_phone">Contact phone</string>
+    <string name="label_location">Location</string>
+    <string name="label_returned">Returned</string>
+    <string name="status_returned">Returned</string>
+    <string name="status_not_returned">Not returned</string>
+    <string name="action_add_item">Add item</string>
+    <string name="action_save">Save</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="empty_list">No items yet</string>
+    <string name="delete_dialog_title">Delete item?</string>
+    <string name="delete_dialog_message">This cannot be undone.</string>
+    <string name="error_title_empty">Enter a title</string>
+    <string name="error_id_empty">Enter an ID</string>
+    <string name="error_id_taken">Another item already has this ID</string>
+    <string name="error_phone_empty">Enter a phone number</string>
+    <string name="error_location_empty">Enter a location</string>
+    <string name="cd_item_picture">Picture of %1$s</string>
+    <string name="cd_returned_checkbox">Returned: %1$s</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_add_item">Add a new item</string>
+    <plurals name="item_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
 </resources>

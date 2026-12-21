@@ -32,6 +32,7 @@ Versions only in gradle/libs.versions.toml.
 - start/end; directional icons autoMirrored.
 - Size, clickable, then padding; targets >= 48 dp.
 - Small components, each with previews (light, dark, Hebrew, 200% font).
+- Previews: @ThemePreviews for configurations, PreviewSurface for the theme.
 
 ## State and screen rules
 - Say how long each value must live.
