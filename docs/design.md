@@ -24,25 +24,32 @@ use `key`. `id` is a display and edit field only, and it must be unique.
 ## 2. In-memory repository: `data/ItemRepository`
 
 ```kotlin
-object ItemRepository {
+class ItemRepository(initial: List<ItemDraft> = emptyList()) {
     private val _items = mutableStateListOf<Item>()   // Compose observes changes
     val items: List<Item> get() = _items              // read-only to callers
     private val nextKey = AtomicLong(1)
 
     fun find(key: Long): Item?
     fun add(draft: ItemDraft): SaveResult
-    fun update(key: Long, draft: ItemDraft): SaveResult
-    fun setReturned(key: Long, returned: Boolean)
-    fun delete(key: Long)
+    fun update(key: Long, draft: ItemDraft): UpdateResult
+    fun setReturned(key: Long, returned: Boolean)     // no-op if the key is gone
+    fun delete(key: Long)                             // no-op if the key is gone
+
+    companion object { val shared = ItemRepository(SampleItems.drafts) }
 }
 
-sealed interface SaveResult {
-    data class Saved(val key: Long) : SaveResult
-    data class Invalid(val errors: Set<FormError>) : SaveResult
-}
+sealed interface UpdateResult
+sealed interface SaveResult : UpdateResult
+data class Saved(val key: Long) : SaveResult
+data class Invalid(val errors: Set<FormError>) : SaveResult
+data object NotFound : UpdateResult               // only update() can return it
 enum class FormError { TitleEmpty, IdEmpty, IdTaken, PhoneEmpty, LocationEmpty }
 ```
 
+- The app uses `ItemRepository.shared`. Each test creates its own empty `ItemRepository()`, so tests share
+  no state.
+- Text fields are trimmed before they are checked and stored. Ids are compared ignoring case (`a1` is
+  taken if `A1` exists) and stored as typed.
 - The list is a `mutableStateListOf`, so when the user returns to the list Activity after add, edit or delete,
   it updates by itself with no reload. The returned flag also lives here, not in a row's `remember`.
 - Updates replace the item (`_items[i] = item.copy(...)`); nothing is mutated in place.

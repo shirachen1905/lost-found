@@ -23,6 +23,7 @@ Versions only in gradle/libs.versions.toml.
 - Errors are values or specific exceptions, never swallowed.
 - No GlobalScope, runBlocking or raw threads.
 - No public mutable state in an object: the repository exposes read-only data and functions.
+- A result type has only the states that can happen.
 
 ## UI rules
 - Colours, type and shapes from MaterialTheme only.
