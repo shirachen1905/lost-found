@@ -19,3 +19,14 @@ fun validate(draft: ItemDraft, items: List<Item>, exceptKey: Long?): Set<FormErr
         if (clean.location.isEmpty()) add(FormError.LocationEmpty)
     }
 }
+
+/** The errors that still apply after an edit: changing a field clears that field's errors. */
+fun errorsAfterChange(errors: Set<FormError>, old: ItemDraft, new: ItemDraft): Set<FormError> =
+    errors.filterNot { error ->
+        when (error) {
+            FormError.TitleEmpty -> old.title != new.title
+            FormError.IdEmpty, FormError.IdTaken -> old.id != new.id
+            FormError.PhoneEmpty -> old.phone != new.phone
+            FormError.LocationEmpty -> old.location != new.location
+        }
+    }.toSet()

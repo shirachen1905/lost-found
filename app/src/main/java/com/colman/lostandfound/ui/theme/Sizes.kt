@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.dp
 
 data class Sizes(
     val itemPicture: Dp = 48.dp,
+    val minTouchTarget: Dp = 48.dp,
     val fabClearance: Dp = 72.dp, // a 56 dp FAB and the margin under it
 )
 
