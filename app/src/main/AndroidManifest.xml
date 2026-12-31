@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.LostAndFound">
         <activity
-            android:name=".MainActivity"
+            android:name=".list.ItemsListActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.LostAndFound"
@@ -23,6 +23,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".newitem.NewItemActivity"
+            android:exported="false"
+            android:label="@string/title_new_item"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".details.ItemDetailsActivity"
+            android:exported="false"
+            android:label="@string/title_item_details" />
     </application>
 
 </manifest>
